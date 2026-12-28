@@ -2,7 +2,7 @@ name: patch-car
 on: workflow_dispatch
 jobs:
   patch:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: compile icon catalog with actool
