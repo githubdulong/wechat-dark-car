@@ -14,6 +14,8 @@ jobs:
         run: cargo install --git https://github.com/theacrat/scar --locked || cargo install --git https://github.com/theacrat/scar
       - name: transplant dark icon
         run: |
+          set -x
+          scar info out/Assets.car --renditions
           scar decompile Assets.car --out wx
           scar decompile out/Assets.car --out icon
           python3 transplant.py
