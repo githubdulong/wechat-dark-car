@@ -1,0 +1,26 @@
+name: patch-car
+on: workflow_dispatch
+jobs:
+  patch:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: compile icon catalog with actool
+        run: |
+          mkdir -p out
+          xcrun actool Assets.xcassets --compile out --platform iphoneos --minimum-deployment-target 18.0 --app-icon AppIcon --output-partial-info-plist out/partial.plist
+          ls -la out
+      - name: install scar
+        run: cargo install --git https://github.com/theacrat/scar --locked || cargo install --git https://github.com/theacrat/scar
+      - name: transplant dark icon
+        run: |
+          scar decompile Assets.car --out wx
+          scar decompile out/Assets.car --out icon
+          python3 transplant.py
+          mkdir -p patched
+          scar compile wx --out patched/Assets.car
+          scar info patched/Assets.car --renditions | grep AppIcon_1024
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-car
+          path: patched/Assets.car
