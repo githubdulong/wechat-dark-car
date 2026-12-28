@@ -18,11 +18,14 @@ jobs:
           scar info out/Assets.car --renditions
           scar decompile Assets.car --out wx
           scar decompile out/Assets.car --out icon
-          python3 transplant.py
+          python3 transplant.py > transplant.log 2>&1; echo exit:$?; cat transplant.log
           mkdir -p patched
           scar compile wx --out patched/Assets.car
           scar info patched/Assets.car --renditions | grep AppIcon_1024
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: patched-car
-          path: patched/Assets.car
+          path: |
+            patched/Assets.car
+            transplant.log
