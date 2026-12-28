@@ -1,7 +1,13 @@
 # 微信深色图标 Assets.car
 
-黑底绿气泡，深色模式自动切换。替换到 WeChat.app/Assets.car 后，改名图标缓存文件夹并重启生效。
+黑底绿气泡，深色模式自动切换。
 
-图标缓存路径：`/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.lsd.iconscache/Library/Caches/com.apple.IconsCache`
+## 使用方法
+
+1. 图标路径：把本仓库的 `Assets.car` 替换到微信目录
+   `/var/containers/Bundle/Application/<微信UUID>/WeChat.app/Assets.car`
+   （UUID 每次重装会变，进 `/var/containers/Bundle/Application/` 搜 `WeChat.app` 找）
+2. 缓存路径：`/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.lsd.iconscache/Library/Caches/com.apple.IconsCache`
+   无法删除就重命名这个文件夹，再重启手机生效。
 
 深色图标作者：@Cc_12578
